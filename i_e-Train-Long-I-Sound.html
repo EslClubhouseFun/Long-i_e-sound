@@ -335,7 +335,7 @@ button:focus-visible{outline:5px solid var(--pink);outline-offset:6px;border-rad
 .think{position:absolute;left:920px;top:196px;width:360px;height:360px;border-radius:50%;background:#fff;border:8px solid var(--navy);box-shadow:0 8px 0 rgba(19,35,74,.18)}
 .think .pic{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain}
 .think .spk{right:0;bottom:0}
-.think:active{transform:scale(.97)}
+
 .tdot{position:absolute;border-radius:50%;background:#fff;border:6px solid var(--navy)}
 .wcards{position:absolute;left:0;right:0;top:688px;display:flex;justify-content:center;gap:44px}
 .wcard{width:330px;height:140px;border-radius:40px;background:#fff;border:6px solid var(--navy);font-weight:600;font-size:84px;line-height:1;color:var(--navy);
@@ -1494,8 +1494,8 @@ function roundMonster(word, body){
   var choices = shuffle([word, SHORT_A[word] || word.slice(0, -1), others[Math.floor(Math.random()*others.length)]]);
   var h = '<span class="tdot" style="left:858px;top:420px;width:32px;height:32px"></span>' +
           '<span class="tdot" style="left:884px;top:364px;width:48px;height:48px"></span>' +
-          '<button class="think' + (hasAudio(word) ? '' : ' no-audio') + '" id="think" data-hear="' + word + '" aria-label="Hear ' + word + '">' +
-            '<img class="pic" src="' + IMG[word] + '" alt="' + word + '" draggable="false">' + SPK + '</button>' +
+          '<div class="think" id="think">' +
+            '<img class="pic" src="' + IMG[word] + '" alt="' + word + '" draggable="false"></div>' +
           '<div class="wcards" id="wcards">';
   choices.forEach(function(w){ h += '<button class="wcard" data-word="' + w + '">' + w + '</button>'; });
   body.innerHTML = h + '</div>';
