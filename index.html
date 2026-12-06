@@ -1923,7 +1923,7 @@ function bxProgress(){
   for(var i=0;i<bxN;i++) h += '<svg class="dot' + (i < bxQ ? ' done' : (i === bxQ ? ' now' : '')) + '" viewBox="0 0 60 60" aria-hidden="true">' + STAR + '</svg>';
   $("bxProg").innerHTML = h;
 }
-function bxStart(i){
+function bxStart(i){ gcEvt("i_e · Bonus - " + (BX[i] && BX[i].title));
   bxIdx = i; bxQ = 0; bxLocked = false; bxState = {};
   clearTimers(); stopConfetti();
   $("bxDone").classList.remove("on");
